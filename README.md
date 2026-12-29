@@ -55,6 +55,16 @@ Konsol sürümünü Windows'ta çalıştıran, Türkçe arayüzlü oyun başlat�
 
 **[İndir](../../releases/latest)**
 
+## Uygulama görüntüleri
+
+![Oyna](gorseller/1-oyna.png)
+
+![Ayarlar](gorseller/2-ayarlar.png)
+
+![Modlar](gorseller/3-modlar.png)
+
+![Sistem](gorseller/4-sistem.png)
+
 ## Gerekenler
 - Windows 10 veya 11 (64 bit), AVX2 destekli işlemci
 - En az 8 GB belleği olan NVIDIA RTX ekran kartı (AMD Radeon RX 6000 ve sonrası deneysel)
