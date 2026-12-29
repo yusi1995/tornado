@@ -1,9 +1,5 @@
 Tornado 2.2.0, by yusi1995. Free software under the GNU GPL, version 3 or later (see LICENSE).
 
-It is a modified version of Vodka Continued 1.1.2 (https://git.gtahub.st/ClemEsBot1/vodka-continued),
-which continues VODKA by skuza and contributors, based on LarpCity.
-Changed in December 2026: name, icon, launcher design, in-game panels, typeface, data folder and update handling.
-
 2.2.0 looks for updates at https://github.com/yusi1995/tornado/releases.
 The game engine (tornado-engine.exe) and the native folder are those of 2.0.0.
 
