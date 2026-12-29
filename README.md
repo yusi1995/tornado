@@ -2,19 +2,19 @@
 
 **English** | [Türkçe](#türkçe)
 
-A launcher that runs the console version of the game on Windows. Its interface is in Turkish. Made by **yusi1995**.
+A launcher that runs the console version of the game on Windows. Its interface is available in 15 languages, including English and Turkish, and follows your Windows language. Made by **yusi1995**.
 
 **[Download](../../releases/latest)**
 
-## Screenshots / Ekran görüntüleri
+## Screenshots
 
-![Play / Oyna](gorseller/1-oyna.png)
+![Play](gorseller/en-1-play.png)
 
-![Settings / Ayarlar](gorseller/2-ayarlar.png)
+![Settings](gorseller/en-2-settings.png)
 
-![Mods / Modlar](gorseller/3-modlar.png)
+![Mods](gorseller/en-3-mods.png)
 
-![System / Sistem](gorseller/4-sistem.png)
+![System](gorseller/en-4-system.png)
 
 ## Requirements
 - Windows 10 or 11 (64-bit) and a processor with AVX2
@@ -25,13 +25,13 @@ A launcher that runs the console version of the game on Windows. Its interface i
 1. Download `Tornado-win64.zip` from the Releases page and extract it to a new folder.
 2. Keep the folder as it is and do not move single files out of it.
 3. Open `Tornado.exe` and choose your game folder.
-4. The step "Kayıtlarınızı içe aktarın" (import your saves) copies your old saves and leaves the originals untouched.
-5. The step "Shader'ları hazırla" (prepare shaders) takes a long time on the first run.
+4. The step "Bring your saves" copies your old saves and leaves the originals untouched.
+5. The step "Prepare shaders" takes a long time on the first run.
 
 Back up your saves first. This package contains no mods; you can add your own later.
 
 ## Updates
-Tornado looks for a new version when it starts. You can also check by hand with the version button at the bottom left. "Güncelle ve yeniden başlat" (update and restart) downloads the new version, verifies it with SHA-256 and installs it. Your settings, saves and mods are kept.
+Tornado looks for a new version when it starts. You can also check by hand with the version button at the bottom left. "Update & Restart" downloads the new version, verifies it with SHA-256 and installs it. Your settings, saves and mods are kept.
 
 Versions 2.0.0 and 2.1.0 do not have this feature, so moving from them to 2.2.0 is done by hand.
 
@@ -51,7 +51,7 @@ Grand Theft Auto belongs to Rockstar Games and Take-Two Interactive; Xbox belong
 
 # Türkçe
 
-Konsol sürümünü Windows'ta çalıştıran, Türkçe arayüzlü oyun başlatıcısı. Yapan: **yusi1995**
+Konsol sürümünü Windows'ta çalıştıran oyun başlatıcısı. Arayüzü Türkçe dahil 15 dildedir ve Windows dilini izler. Yapan: **yusi1995**
 
 **[İndir](../../releases/latest)**
 
