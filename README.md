@@ -31,11 +31,9 @@ If you use 2.0.0, close Tornado and copy the files of this version over the old 
 The SHA-256 checksums are in `SHA256SUMS.txt` on the Releases page.
 
 ## Rights and license
-Changes made in Tornado (name, icon, launcher design, in-game panels): © 2026 **yusi1995**.
+Tornado's name, icon, launcher design and in-game panels: © 2026 **yusi1995**.
 
-Tornado is a modified version of [Vodka Continued 1.1.2](https://git.gtahub.st/ClemEsBot1/vodka-continued), which continues VODKA by skuza and contributors and is based on LarpCity. Those parts belong to their own authors.
-
-Everything is licensed under [GPL-3.0](LICENSE) and comes without warranty. The source code is `Tornado-2.2.0-source.zip` on the same Releases page. Details: [NOTICE.txt](NOTICE.txt).
+Licensed under [GPL-3.0](LICENSE), without warranty. The source code is `Tornado-2.2.0-source.zip` on the same Releases page. License notices: [NOTICE.txt](NOTICE.txt).
 
 Grand Theft Auto belongs to Rockstar Games and Take-Two Interactive; Xbox belongs to Microsoft. This project is unofficial and is not affiliated with these companies.
 
@@ -72,10 +70,8 @@ Tornado açılışta yeni sürüm var mı bakar. Sol alttaki sürüm düğmesind
 SHA-256 özeti Releases sayfasındaki `SHA256SUMS.txt` dosyasındadır.
 
 ## Haklar ve lisans
-Tornado'daki değişiklikler (ad, simge, başlatıcı tasarımı, oyun içi paneller): © 2026 **yusi1995**.
+Tornado'nun adı, simgesi, başlatıcı tasarımı ve oyun içi panelleri: © 2026 **yusi1995**.
 
-Tornado, [Vodka Continued 1.1.2](https://git.gtahub.st/ClemEsBot1/vodka-continued) programının değiştirilmiş halidir. O da skuza ve katkıda bulunanların VODKA'sını sürdürür, temeli LarpCity'dir. Bu bölümler kendi sahiplerine aittir.
-
-Tamamı [GPL-3.0](LICENSE) lisanslıdır ve garantisizdir. Kaynak kodu aynı Releases sayfasındaki `Tornado-2.2.0-source.zip` dosyasındadır. Ayrıntılar: [NOTICE.txt](NOTICE.txt).
+[GPL-3.0](LICENSE) lisanslıdır ve garantisizdir. Kaynak kodu aynı Releases sayfasındaki `Tornado-2.2.0-source.zip` dosyasındadır. Lisans bildirimleri: [NOTICE.txt](NOTICE.txt).
 
 Grand Theft Auto, Rockstar Games ve Take-Two Interactive'e; Xbox, Microsoft'a aittir. Bu proje resmî değildir ve bu şirketlerle bağlantısı yoktur.
