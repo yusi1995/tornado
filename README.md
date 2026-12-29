@@ -6,6 +6,16 @@ A launcher that runs the console version of the game on Windows. Its interface i
 
 **[Download](../../releases/latest)**
 
+## Screenshots / Ekran görüntüleri
+
+![Play / Oyna](gorseller/1-oyna.png)
+
+![Settings / Ayarlar](gorseller/2-ayarlar.png)
+
+![Mods / Modlar](gorseller/3-modlar.png)
+
+![System / Sistem](gorseller/4-sistem.png)
+
 ## Requirements
 - Windows 10 or 11 (64-bit) and a processor with AVX2
 - An NVIDIA RTX graphics card with at least 8 GB of memory (AMD Radeon RX 6000 and later is experimental)
