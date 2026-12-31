@@ -1,10 +1,16 @@
-# Tornado 2.2.0
+# Tornado 2.3.0
 
 **English** | [Türkçe](#türkçe)
 
 A launcher that runs the console version of the game on Windows. Its interface is available in 15 languages, including English and Turkish, and follows your Windows language. Made by **yusi1995**.
 
 **[Download](../../releases/latest)**
+
+## New in 2.3.0
+Under Settings > Graphics > Automatic performance:
+- **RAM saver:** while RAM is short, idle background programs give memory back. No program is closed.
+- **VRAM guard:** makes room while VRAM is full, and gives it back afterwards.
+- **Smart density:** thins people and traffic while FPS stays low, and brings them back when it recovers.
 
 ## Screenshots
 
@@ -36,9 +42,9 @@ Back up your saves first. This package contains no mods; you can add your own la
 ## Updates
 Tornado looks for a new version when it starts. You can also check by hand with the version button at the bottom left. "Update & Restart" downloads the new version, verifies it with SHA-256 and installs it. Your settings, saves and mods are kept.
 
-Versions 2.0.0 and 2.1.0 do not have this feature, so moving from them to 2.2.0 is done by hand.
+Versions 2.0.0 and 2.1.0 do not have this feature, so moving from them to 2.3.0 is done by hand.
 
-If you use 2.0.0, close Tornado and copy the files of this version over the old folder. The Performance tab from 2.1.0 is not in this version.
+If you use 2.0.0 or 2.1.0, close Tornado and copy the files of this version over the old folder. "Automatic performance" takes the place of the Performance tab from 2.1.0.
 
 ## File verification
 The SHA-256 checksums are in `SHA256SUMS.txt` on the Releases page.
@@ -46,7 +52,7 @@ The SHA-256 checksums are in `SHA256SUMS.txt` on the Releases page.
 ## Rights and license
 Tornado's name, icon, launcher design and in-game panels: © 2026 **yusi1995**.
 
-Licensed under [GPL-3.0](LICENSE), without warranty. The source code is `Tornado-2.2.0-source.zip` on the same Releases page. License notices: [NOTICE.txt](NOTICE.txt).
+Licensed under [GPL-3.0](LICENSE), without warranty. The source code is `Tornado-2.3.0-source.zip` on the same Releases page. License notices: [NOTICE.txt](NOTICE.txt).
 
 Grand Theft Auto belongs to Rockstar Games and Take-Two Interactive; Xbox belongs to Microsoft. This project is unofficial and is not affiliated with these companies.
 
@@ -57,6 +63,12 @@ Grand Theft Auto belongs to Rockstar Games and Take-Two Interactive; Xbox belong
 Konsol sürümünü Windows'ta çalıştıran oyun başlatıcısı. Arayüzü Türkçe dahil 15 dildedir ve Windows dilini izler. Yapan: **yusi1995**
 
 **[İndir](../../releases/latest)**
+
+## 2.3.0 ile gelenler
+Ayarlar > Grafikler > Otomatik performans bölümünde:
+- **RAM koruyucu:** RAM azaldığında boşta duran arka plan programlarının belleğini geri alır. Hiçbir programı kapatmaz.
+- **VRAM koruyucu:** VRAM dolunca yer açar, rahatlayınca geri verir.
+- **Akıllı yoğunluk:** FPS düşünce yaya ve trafiği azaltır, düzelince geri getirir.
 
 ## Uygulama görüntüleri
 
@@ -88,9 +100,9 @@ Kayıtlarını önce yedekle. Bu pakette mod yoktur; kendi modlarını sonradan 
 ## Güncelleme
 Tornado açılışta yeni sürüm var mı bakar. Sol alttaki sürüm düğmesinden elle de denetleyebilirsin. "Güncelle ve yeniden başlat" dersen yeni sürümü indirir, SHA-256 ile doğrular ve kurar. Ayarların, kayıtların ve modların kalır.
 
-2.0.0 ve 2.1.0'da bu özellik yoktur; o sürümlerden 2.2.0'a elle geçilir.
+2.0.0 ve 2.1.0'da bu özellik yoktur; o sürümlerden 2.3.0'a elle geçilir.
 
-2.0.0 kullanıyorsan Tornado'yu kapat ve bu sürümün dosyalarını eski klasörün üstüne kopyala. Bu sürümde 2.1.0'daki Performans sekmesi yoktur.
+2.0.0 veya 2.1.0 kullanıyorsan Tornado'yu kapat ve bu sürümün dosyalarını eski klasörün üstüne kopyala. 2.1.0'daki Performans sekmesinin yerini "Otomatik performans" bölümü aldı.
 
 ## Dosya doğrulama
 SHA-256 özeti Releases sayfasındaki `SHA256SUMS.txt` dosyasındadır.
@@ -98,6 +110,6 @@ SHA-256 özeti Releases sayfasındaki `SHA256SUMS.txt` dosyasındadır.
 ## Haklar ve lisans
 Tornado'nun adı, simgesi, başlatıcı tasarımı ve oyun içi panelleri: © 2026 **yusi1995**.
 
-[GPL-3.0](LICENSE) lisanslıdır ve garantisizdir. Kaynak kodu aynı Releases sayfasındaki `Tornado-2.2.0-source.zip` dosyasındadır. Lisans bildirimleri: [NOTICE.txt](NOTICE.txt).
+[GPL-3.0](LICENSE) lisanslıdır ve garantisizdir. Kaynak kodu aynı Releases sayfasındaki `Tornado-2.3.0-source.zip` dosyasındadır. Lisans bildirimleri: [NOTICE.txt](NOTICE.txt).
 
 Grand Theft Auto, Rockstar Games ve Take-Two Interactive'e; Xbox, Microsoft'a aittir. Bu proje resmî değildir ve bu şirketlerle bağlantısı yoktur.
