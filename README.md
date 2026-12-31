@@ -30,6 +30,9 @@ A launcher that runs the console version of the game on Windows. Its interface i
 
 Back up your saves first. This package contains no mods; you can add your own later.
 
+## Recommended settings
+**[Tornado-onerilen-ayarlar-6GB.json](ayarlar/Tornado-onerilen-ayarlar-6GB.json)** is a settings profile for cards with 6 GB of memory. It favours FPS over picture quality: DLSS ultra performance, lower textures, 40 FPS limit. Open the link, press "Download raw file", then import it in Tornado from the profile menu on the Settings page.
+
 ## Updates
 Tornado looks for a new version when it starts. You can also check by hand with the version button at the bottom left. "Update & Restart" downloads the new version, verifies it with SHA-256 and installs it. Your settings, saves and mods are kept.
 
@@ -78,6 +81,9 @@ Konsol sürümünü Windows'ta çalıştıran oyun başlatıcısı. Arayüzü T�
 5. "Shader'ları hazırla" ilk seferde uzun sürer.
 
 Kayıtlarını önce yedekle. Bu pakette mod yoktur; kendi modlarını sonradan kurabilirsin.
+
+## Önerilen ayarlar
+**[Tornado-onerilen-ayarlar-6GB.json](ayarlar/Tornado-onerilen-ayarlar-6GB.json)**, 6 GB bellekli kartlar için bir ayar profilidir. Görüntü kalitesi yerine FPS'yi öne alır: DLSS ultra performans, düşük doku, 40 FPS sınırı. Bağlantıyı aç, "Download raw file" düğmesine bas, sonra Tornado'da Ayarlar sayfasındaki profil menüsünden içe aktar.
 
 ## Güncelleme
 Tornado açılışta yeni sürüm var mı bakar. Sol alttaki sürüm düğmesinden elle de denetleyebilirsin. "Güncelle ve yeniden başlat" dersen yeni sürümü indirir, SHA-256 ile doğrular ve kurar. Ayarların, kayıtların ve modların kalır.
