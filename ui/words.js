@@ -1,0 +1,76 @@
+// Everything Tornado says. A key that one language has, the other has too.
+export const words = {
+  tr: {
+    play: 'Oyna', settings: 'Ayarlar', mods: 'Modlar', saves: 'Kayıtlar', pc: 'Bilgisayar', about: 'Hakkında',
+    ready: 'Hazır', setUp: 'Oyunu bul', setUpWhy: 'Oyunun dosyalarının olduğu klasörü seç. Tornado onu değiştirmez.',
+    wrongFolder: 'Bu klasörde oyun yok. İçinde game_scarlett_master.exe ve shaders.rpf olan klasörü seç.',
+    pick: 'Klasörü seç', noEngine: 'Motor eksik', noEngineWhy: 'engine klasörü Tornado’nun yanında olmalı. Paketi yeniden, eksiksiz çıkar.',
+    starting: 'Başlıyor', preparing: 'Hazırlanıyor', preparingWhy: 'Shader’lar bir kez hazırlanır. Bitince oyun kendisi açılır.',
+    loading: 'Yükleniyor', playing: 'Oynanıyor', failed: 'Oyun durdu', stop: 'Durdur', stopAsk: 'Oyun kapatılsın mı?',
+    stopWhy: 'Son otomatik kayıttan sonra yaptıkların gider.', stopYes: 'Kapat', keepOn: 'Devam et', seeLog: 'Günlüğe bak',
+    fps: 'FPS', picture: 'Görüntü', screen: 'Ekran', memory: 'Kart belleği', played: 'Oynama süresi', hours: 'sa', minutes: 'dk',
+    default: 'Oyunun seçimi', later: 'Oyun açık. Buradaki değişiklikler bir sonraki açılışta geçerli olur; şimdi değiştirmek için oyunda F10’a bas.',
+    quick: 'Hazır seçimler', quickFps: 'En yüksek FPS', quickMid: 'Dengeli', quickLook: 'En iyi görüntü', quickSet: 'Ayarlandı: {0}',
+    back: 'Geri al', undone: 'Geri alındı',
+    fetching: 'İndiriliyor', fetchingWhy: 'Her dosya indikten sonra doğrulanır. Bu bir kez yapılır.', fetchAsk: 'Eksik dosyalar indirilsin mi?', fetchWhy: 'Oyunun çizilmesi için gerekenler yapımcılarından indirilir ve onların şartlarıyla gelir.', fetchYes: 'İndir',
+    from_direct3d: 'Microsoft Direct3D, nuget.org, 34 MB.', from_nvidia: 'NVIDIA DLSS ve Streamline, github.com/NVIDIA-RTX, 263 MB.', from_fsr: 'AMD FSR, github.com/GPUOpen-LibrariesAndSDKs.', from_xess: 'Intel XeSS, github.com/intel, 77 MB.', from_mfg: 'MFG-Unlocker (kare üretme için), github.com/dashdogy, NVIDIA’nın değildir.',
+    updates: 'Güncelleme', updatesWhy: 'Her açılışta GitHub’a bakılır.', look: 'Şimdi denetle', newest: 'En yeni sürüm sende', newer: 'Tornado {0} çıktı', new: 'yeni', install: 'Güncelle', notNow: 'Sonra', updating: 'Güncelleniyor, %{0}',
+    runtime: 'Microsoft Visual C++ gerekli', runtimeWhy: 'Motor onsuz açılmaz. İndir’e basınca tarayıcı Microsoft’un kurulum dosyasını indirir; onu çalıştır, sonra yeniden Oyna’ya bas.', runtimeYes: 'İndir',
+    on: 'Açık', off: 'Kapalı', bare: 'Modsuz aç', loaded: 'Son açılışta yüklendi.', refused: 'Son açılışta yüklenemedi.', modsLater: 'Oyun açık. Değişiklikler bir sonraki açılışta geçerli olur.',
+    mod_turkish: 'Türkçe dil', about_turkish: 'Oyunun yazılarını Türkçe gösterir.', mod_menyoo: 'Menyoo', about_menyoo: 'Mod menüsü. Oyunda F7 ile açılır.',
+    mod_vicehook: 'ViceHook', about_vicehook: 'Lua modlarını çalıştırır: TornadoStuff ve Kurye. Bu motorda henüz denenmedi.', about_other: 'Bu motorda henüz denenmedi.',
+    noMods: 'mods klasöründe mod yok.', addMod: 'Mod ekle', addModWhy: 'Modun .dll dosyasını ve yanındaki klasörleri mods klasörüne kopyala, sonra bu sayfayı yeniden aç.',
+    yourSaves: 'Şimdiki kayıtların', slots: '{0} kayıt yeri', none: 'Henüz kayıt yok. Oyuna başlayınca burada görünür.', last: 'Son kayıt {0}',
+    makeCopy: 'Yedek al', copied: 'Yedek alındı', copies: 'Yedekler', noCopies: 'Henüz yedek yok. Her oyundan önce bir tane alınır.',
+    why_play: 'Oyundan önce', why_hand: 'Elle alındı', why_before: 'Geri dönmeden önce', why_old: 'Tornado 2 yedeği',
+    goBack: 'Buna dön', goBackAsk: 'Bu yedeğe dönülsün mü?', goBackWhy: '{0} tarihli kayıtlar geri gelir. Şimdikilerin önce yedeği alınır.', wentBack: 'Yedeğe dönüldü',
+    runsNow: 'Önce oyunu kapat.', openFolder: 'Klasörü aç',
+    card: 'Ekran kartı', driver: 'Sürücü', processor: 'İşlemci', ram: 'RAM', windows: 'Windows', disk: 'Boş disk', folder: 'Oyun klasörü', change: 'Değiştir',
+    good: 'Uygun', tooOld: 'Windows 11 24H2 ya da yenisi gerekir.', lowRam: 'Oyun 16 GB isterken boş yer çok az kalıyor. İkinci bir modül takılmaları azaltır.',
+    lowDisk: 'Shader’lar için en az 30 GB boş yer bırak.', lowCard: '8 GB’ın altında: büyütme açık kalsın, doku ayrıntısını kart dolarsa düşür.', badCard: 'Bu kartla denenmedi.', amdCard: 'AMD desteği deneyseldir: motor RX 7000 ve yenisi için hazırlandı, ama biz bir AMD kartta denemedik. FSR ya da XeSS kullanılır.',
+    remake: 'Shader’ları hazırla', remakeWhy: 'Gerekince kendiliğinden yapılır. Oyun güncellendiyse ya da ekranda eksikler varsa elle başlat.', log: 'Oyunun günlüğü', noLog: 'Günlük boş.',
+    language: 'Dil', aboutWhat: 'Tornado, oyunu araya çeviri katmanı koymadan, doğrudan ekran kartına çizen bir motorla açar.',
+    free: 'Özgür yazılım, GPL-3.0. Kaynak kodu herkese açık.', licenses: 'Lisanslar', sure: 'Evet', no: 'Vazgeç', error: 'Olmadı: {0}',
+  },
+  en: {
+    play: 'Play', settings: 'Settings', mods: 'Mods', saves: 'Saves', pc: 'This PC', about: 'About',
+    ready: 'Ready', setUp: 'Find the game', setUpWhy: 'Choose the folder with the game’s files. Tornado does not change it.',
+    wrongFolder: 'The game is not in this folder. Choose the one with game_scarlett_master.exe and shaders.rpf.',
+    pick: 'Choose the folder', noEngine: 'The engine is missing', noEngineWhy: 'The engine folder belongs beside Tornado. Extract the whole package again.',
+    starting: 'Starting', preparing: 'Preparing', preparingWhy: 'Shaders are prepared once. The game opens by itself when they are done.',
+    loading: 'Loading', playing: 'Playing', failed: 'The game stopped', stop: 'Stop', stopAsk: 'Close the game?',
+    stopWhy: 'What you did since the last autosave is lost.', stopYes: 'Close it', keepOn: 'Keep playing', seeLog: 'See the log',
+    fps: 'FPS', picture: 'Picture', screen: 'Screen', memory: 'Card memory', played: 'Time played', hours: 'h', minutes: 'min',
+    default: 'The game’s choice', later: 'The game is open. Changes here count from its next start; press F10 in the game to change them now.',
+    quick: 'Ready-made', quickFps: 'Most FPS', quickMid: 'Balanced', quickLook: 'Best picture', quickSet: 'Set: {0}',
+    back: 'Undo', undone: 'Undone',
+    fetching: 'Downloading', fetchingWhy: 'Every file is checked once it is there. This happens once.', fetchAsk: 'Download what is missing?', fetchWhy: 'What is needed to draw the game comes from its makers, under their terms.', fetchYes: 'Download',
+    from_direct3d: 'Microsoft Direct3D, nuget.org, 34 MB.', from_nvidia: 'NVIDIA DLSS and Streamline, github.com/NVIDIA-RTX, 263 MB.', from_fsr: 'AMD FSR, github.com/GPUOpen-LibrariesAndSDKs.', from_xess: 'Intel XeSS, github.com/intel, 77 MB.', from_mfg: 'MFG-Unlocker (for frame generation), github.com/dashdogy, not NVIDIA’s.',
+    updates: 'Updates', updatesWhy: 'GitHub is asked at every start.', look: 'Check now', newest: 'You have the newest version', newer: 'Tornado {0} is out', new: 'new', install: 'Update', notNow: 'Later', updating: 'Updating, {0}%',
+    runtime: 'Microsoft Visual C++ is needed', runtimeWhy: 'The engine does not open without it. Download has your browser fetch Microsoft’s installer; run it, then press Play again.', runtimeYes: 'Download',
+    on: 'On', off: 'Off', bare: 'Open without mods', loaded: 'Loaded at the last start.', refused: 'Could not be loaded at the last start.', modsLater: 'The game is open. Changes count from its next start.',
+    mod_turkish: 'Turkish language', about_turkish: 'Shows the game’s texts in Turkish.', mod_menyoo: 'Menyoo', about_menyoo: 'A mod menu. F7 opens it in the game.',
+    mod_vicehook: 'ViceHook', about_vicehook: 'Runs Lua mods: TornadoStuff and Kurye. Not tried with this engine yet.', about_other: 'Not tried with this engine yet.',
+    noMods: 'There are no mods in the mods folder.', addMod: 'Add a mod', addModWhy: 'Copy the mod’s .dll and the folders beside it into the mods folder, then open this page again.',
+    yourSaves: 'Your saves now', slots: '{0} save slots', none: 'No saves yet. They show here once you play.', last: 'Last saved {0}',
+    makeCopy: 'Make a copy', copied: 'Copy made', copies: 'Copies', noCopies: 'No copies yet. One is made before every game.',
+    why_play: 'Before playing', why_hand: 'Made by hand', why_before: 'Before going back', why_old: 'From Tornado 2',
+    goBack: 'Go back to it', goBackAsk: 'Go back to this copy?', goBackWhy: 'The saves of {0} come back. Those of now are copied first.', wentBack: 'Went back to the copy',
+    runsNow: 'Close the game first.', openFolder: 'Open folder',
+    card: 'Graphics card', driver: 'Driver', processor: 'Processor', ram: 'RAM', windows: 'Windows', disk: 'Free disk', folder: 'Game folder', change: 'Change',
+    good: 'Good', tooOld: 'Windows 11 24H2 or newer is needed.', lowRam: 'The game leaves very little of 16 GB free. A second module makes it stutter less.',
+    lowDisk: 'Leave at least 30 GB free for the shaders.', lowCard: 'Below 8 GB: keep upscaling on, and lower texture detail if the card fills up.', badCard: 'Not tried with this card.', amdCard: 'AMD support is experimental: the engine is made for RX 7000 and newer, but we have not tried it on an AMD card. FSR or XeSS is used.',
+    remake: 'Prepare shaders', remakeWhy: 'This happens by itself when needed. Start it by hand after a game update, or if things are missing on the screen.', log: 'The game’s log', noLog: 'The log is empty.',
+    language: 'Language', aboutWhat: 'Tornado opens the game with an engine that draws straight to the graphics card, with no translation layer between.',
+    free: 'Free software, GPL-3.0. Its source is open to everyone.', licenses: 'Licenses', sure: 'Yes', no: 'Cancel', error: 'That did not work: {0}',
+  },
+}
+let now = 'tr'
+export const language = () => now
+export function speak(which) {
+  now = words[which] ? which : 'en'
+  document.documentElement.lang = now
+}
+export const t = (key, ...parts) => (words[now][key] ?? key).replace(/\{(\d)\}/g, (_, i) => parts[i])
+/** One of `[tr, en]`. */
+export const pick = both => both[now === 'tr' ? 0 : 1]

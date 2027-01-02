@@ -1,7 +1,0 @@
-Tornado 2.3.0 - © 2026 yusi1995
-Licensed under the GNU GPL, version 3 or later (see LICENSE).
-
-Modified by yusi1995, December 2026.
-Includes code © skuza and the VODKA contributors, Vodka Continued contributors, LarpCity.
-
-Source code: Tornado-2.3.0-source.zip on the Releases page.

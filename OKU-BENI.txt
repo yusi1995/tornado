@@ -1,0 +1,26 @@
+TORNADO
+
+Oyunu Windows'ta doğrudan çalıştırır, arada çeviri katmanı yoktur.
+
+1. Bu klasörün tamamını istediğin yere çıkar. Dosyaları ayırma.
+2. Tornado.exe dosyasını aç ve oyunun klasörünü seç.
+3. Oyna'ya bas. İlk seferde DirectX ve DLSS dosyaları yapımcılarından
+   indirilir (izin ister); FSR, XeSS ve MFG-Unlocker da seçersen öyle
+   iner.
+
+Shader'lar pakette yoktur. İlk açılışta oyunun kendi dosyalarından bir
+kez hazırlanır. Bu uzun sürebilir; sonraki açılışlarda beklenmez.
+
+Gerekenler: Windows 11 24H2, RTX 30 ya da yenisi, 16 GB RAM, 30 GB boş
+disk ve oyunun sana ait kopyası (1.0.2.1). Oyun dosyası ve mod içermez.
+
+Modlar mods klasörüne konur ve Modlar sayfasından açılır.
+
+
+Runs the game directly on Windows, with no translation layer. Extract the
+whole folder, open Tornado.exe, choose the game's folder and press Play.
+The first start downloads DirectX and DLSS from their makers (it asks
+first) and prepares the shaders once; they are not in the package. The
+language is under Hakkında / About.
+
+Lisans / License: GPL-3.0 (LICENSE). Motorun / the engine's: engine\NOTICE.md
