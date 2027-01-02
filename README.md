@@ -31,6 +31,16 @@ Runs the game directly on Windows. There is no translation layer: the engine dra
 
 ## English
 
+![Tornado](docs/en/play.png)
+
+| Settings | Frame generation |
+|---|---|
+| ![Settings](docs/en/settings.png) | ![Frame generation](docs/en/frame-generation.png) |
+| **In-game menu (F10) and FPS (F9)** | **Mods** |
+| ![In-game menu](docs/oyun-ici.png) | ![Mods](docs/en/mods.png) |
+| **Preparing** | **Saves** |
+| ![Preparing](docs/en/preparing.png) | ![Saves](docs/en/saves.png) |
+
 DLSS, FSR and XeSS, frame generation (RTX 20 and 30 use MFG-Unlocker), HDR10. Tried on an RTX 3060 Laptop only: AMD cards (RX 7000 and newer) and HDR screens are supported in the code but not tried.
 
 Shaders are not in the package: they are prepared once, on the first start, from your own copy of the game (about 25 minutes on an RTX 3060 Laptop).
