@@ -34,6 +34,20 @@ Oyunu Windows'ta doğrudan çalıştırır. Arada çeviri katmanı yoktur: motor
 
 **Install:** extract `Tornado-win64.zip` from the [latest release](../../releases/latest), open `Tornado.exe`, choose the game's folder and press Play. If the app opens in Turkish: **Hakkında → English**.
 
+### Is it safe?
+
+Don't take our word for it; all of this can be checked:
+
+- **The source is open.** The launcher is in this repository, the engine in every release's `-source.zip`. Anyone can read it and build it.
+- **Check your download.** In PowerShell, `Get-FileHash Tornado-win64.zip` must show the value in the release's `SHA256SUMS.txt`. If it does not, delete the file.
+- **Scan it yourself.** Upload the zip to [VirusTotal](https://www.virustotal.com/gui/home/upload), which checks it with dozens of antivirus programs.
+- **No administrator rights.** Tornado does not ask for them.
+- **Where it connects:** GitHub (updates; FSR, XeSS, DLSS and MFG-Unlocker if you need them) and nuget.org (Microsoft's DirectX files). What it fetches is checked by SHA-256 before use. There is no sign-in, and the engine keeps the game itself off the network.
+
+**Why Windows may warn:** the files carry no paid signature, so SmartScreen can say "unknown publisher". The engine also runs the game inside its own program, which some antivirus programs find suspicious. Mods and MFG-Unlocker are made by others and run their own code: use only those you trust.
+
+Download Tornado only from [this page](../../releases/latest).
+
 ## Türkçe
 
 ![Tornado](docs/oyna.png)
@@ -60,6 +74,20 @@ Oyunu Windows'ta doğrudan çalıştırır. Arada çeviri katmanı yoktur: motor
 **Shader'lar pakette yoktur.** Oyunun kendi dosyalarından, ekran kartına göre ilk açılışta bir kez hazırlanır. RTX 3060 Laptop'ta yaklaşık 25 dakika sürdü; sonraki açılışlarda beklenmez.
 
 **Kurulum:** [Sürümler](../../releases/latest) sayfasından `Tornado-win64.zip` dosyasını indir, bir klasöre çıkar ve `Tornado.exe` dosyasını aç.
+
+### Güvenli mi?
+
+Sözümüze güvenmen gerekmez, hepsini kendin kontrol edebilirsin:
+
+- **Kaynak kodu açık.** Launcher bu depoda, motor her sürümün `-source.zip` dosyasında. İsteyen okuyabilir ve kendisi derleyebilir.
+- **İndirdiğin dosyayı doğrula.** PowerShell'de `Get-FileHash Tornado-win64.zip` yaz; çıkan değer sürümdeki `SHA256SUMS.txt` ile aynı olmalı. Farklıysa dosyayı sil.
+- **Kendin tarat.** Zip dosyasını [VirusTotal](https://www.virustotal.com/gui/home/upload)'a yükle, onlarca antivirüsle taranır.
+- **Yönetici izni istemez.**
+- **Nereye bağlanır:** GitHub (güncelleme; gerekirse FSR, XeSS, DLSS ve MFG-Unlocker) ve nuget.org (Microsoft'un DirectX dosyaları). İndirdiklerini kullanmadan önce SHA-256 ile doğrular. Hesap açmanı istemez, motor oyunun kendisini de internete çıkarmaz.
+
+**Windows neden uyarabilir:** Dosyalarda ücretli imza yok, bu yüzden SmartScreen "bilinmeyen yayımcı" diyebilir. Motor oyunu kendi programının içinde çalıştırır, bazı antivirüsler bunu şüpheli bulabilir. Modlar ve MFG-Unlocker başkalarınındır ve kendi kodlarını çalıştırır; yalnızca güvendiklerini kullan.
+
+Tornado'yu yalnızca [bu sayfadan](../../releases/latest) indir.
 
 ## Build / Derleme
 
