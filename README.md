@@ -1,5 +1,7 @@
 # Tornado
 
+[![Görüntülenme](https://hits.sh/github.com/yusi1995/tornado.svg?label=g%C3%B6r%C3%BCnt%C3%BClenme&color=ffcc22)](https://hits.sh/github.com/yusi1995/tornado/) ![İndirme](https://img.shields.io/github/downloads/yusi1995/tornado/total?label=indirme&color=ffcc22)
+
 Oyunu Windows'ta doğrudan çalıştırır. Arada çeviri katmanı yoktur: motor, oyunun görüntüsünü doğrudan ekran kartına çizer.
 Runs the game directly on Windows. There is no translation layer: the engine draws straight to the graphics card.
 
