@@ -40,7 +40,7 @@ Don't take our word for it; all of this can be checked:
 
 - **The source is open.** The launcher is in this repository, the engine in every release's `-source.zip`. Anyone can read it and build it.
 - **Check your download.** In PowerShell, `Get-FileHash Tornado-win64.zip` must show the value in the release's `SHA256SUMS.txt`. If it does not, delete the file.
-- **Scan it yourself.** Upload the zip to [VirusTotal](https://www.virustotal.com/gui/home/upload), which checks it with dozens of antivirus programs.
+- **Scanned with 64 antivirus programs.** On 2 January 2027, 63 found nothing in 1.0.0's `Tornado-win64.zip`, among them Kaspersky, BitDefender, ESET and Malwarebytes. One, DeepInstinct, flagged it without naming a virus; we take it for a false alarm. [The full VirusTotal report](https://www.virustotal.com/gui/file/621198a83b3d29d292f44c0cc9ac73ad231859a19b08794f3ec28c4cd6ec209b); you can scan it again there yourself.
 - **No administrator rights.** Tornado does not ask for them.
 - **Where it connects:** GitHub (updates; FSR, XeSS, DLSS and MFG-Unlocker if you need them) and nuget.org (Microsoft's DirectX files). What it fetches is checked by SHA-256 before use. There is no sign-in, and the engine keeps the game itself off the network.
 
@@ -81,7 +81,7 @@ Sözümüze güvenmen gerekmez, hepsini kendin kontrol edebilirsin:
 
 - **Kaynak kodu açık.** Launcher bu depoda, motor her sürümün `-source.zip` dosyasında. İsteyen okuyabilir ve kendisi derleyebilir.
 - **İndirdiğin dosyayı doğrula.** PowerShell'de `Get-FileHash Tornado-win64.zip` yaz; çıkan değer sürümdeki `SHA256SUMS.txt` ile aynı olmalı. Farklıysa dosyayı sil.
-- **Kendin tarat.** Zip dosyasını [VirusTotal](https://www.virustotal.com/gui/home/upload)'a yükle, onlarca antivirüsle taranır.
+- **64 antivirüsle tarandı.** 2 Ocak 2027'de 1.0.0'ın `Tornado-win64.zip` dosyasında 63'ü hiçbir şey bulmadı; Kaspersky, BitDefender, ESET ve Malwarebytes bunların arasında. Biri, DeepInstinct, virüs adı vermeden işaretledi; yanlış alarm olduğunu düşünüyoruz. [VirusTotal raporunun tamamı](https://www.virustotal.com/gui/file/621198a83b3d29d292f44c0cc9ac73ad231859a19b08794f3ec28c4cd6ec209b); oradan kendin de yeniden taratabilirsin.
 - **Yönetici izni istemez.**
 - **Nereye bağlanır:** GitHub (güncelleme; gerekirse FSR, XeSS, DLSS ve MFG-Unlocker) ve nuget.org (Microsoft'un DirectX dosyaları). İndirdiklerini kullanmadan önce SHA-256 ile doğrular. Hesap açmanı istemez, motor oyunun kendisini de internete çıkarmaz.
 
