@@ -1,4 +1,5 @@
 //! What Tornado remembers: `tornado.json` beside the program.
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
 
@@ -21,6 +22,16 @@ pub struct Config {
     pub rain_fix: bool,
     /// The mods that are on, by file name; nothing: the player has not chosen yet ([`crate::mods::usual`]).
     pub mods: Option<Vec<String>>,
+    /// The camera that flies (F11). It needs a place in the game some mods want too.
+    pub photo_mode: bool,
+    /// A DualSense: how strong its triggers are (`strong`, `medium`, `weak`, `off`), its vibration, and what its touchpad does.
+    pub pad_triggers: String,
+    pub pad_haptics: bool,
+    pub pad_touch: String,
+    /// The player's own sets of options, by name.
+    pub profiles: BTreeMap<String, BTreeMap<String, serde_json::Value>>,
+    /// How large the window's text and buttons are, in hundredths.
+    pub zoom: u32,
     /// Seconds played.
     pub played: u64,
 }
@@ -29,7 +40,7 @@ impl Default for Config {
     fn default() -> Self {
         let home = home();
         Self {
-            language: "tr".into(),
+            language: language_for(unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() }).into(),
             game: PathBuf::new(),
             data: home.join("data"),
             cache: home.join("cache"),
@@ -39,9 +50,20 @@ impl Default for Config {
             resizable_bar: true,
             rain_fix: true,
             mods: None,
+            photo_mode: true,
+            pad_triggers: "strong".into(),
+            pad_haptics: true,
+            pad_touch: "on".into(),
+            profiles: BTreeMap::new(),
+            zoom: 100,
             played: 0,
         }
     }
+}
+
+/// Turkish on a Turkish Windows, English on every other. (The low ten bits are the language, the others its country.)
+fn language_for(windows: u16) -> &'static str {
+    if windows & 0x3ff == 0x1f { "tr" } else { "en" }
 }
 
 /// The folder Tornado lives in.
@@ -123,6 +145,7 @@ mod tests {
         c.take_over(&folder);
         assert_eq!((c.game.to_str(), c.resolution.as_str(), c.console.as_str()), (Some("D:\\Game"), "2560x1440", "series-s"));
         assert_eq!(c.cache, cache);
+        assert_eq!([0x041f, 0x0409, 0x0407].map(language_for), ["tr", "en", "en"]);
         let other: Config = serde_json::from_str(r#"{"language":"en"}"#).unwrap();
         assert_eq!((other.language.as_str(), other.ram_saver), ("en", true));
     }

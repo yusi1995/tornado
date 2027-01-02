@@ -1,4 +1,4 @@
-import { groups, quick } from './options.js'
+import { groups, quick, suited } from './options.js'
 import { storm } from './storm.js'
 import { language, pick, speak, t } from './words.js'
 
@@ -34,8 +34,8 @@ window.tornado = {
 }
 
 // ---- What there is, and where the player is.
-let all, saves, log = '', here = 'play', group = 'picture', undo = null
-const places = { play, settings, mods, saves: savesPage, pc, about }
+let all, saves, log = '', here = 'play', group = 'picture', undo = null, older = null
+const places = { play, settings, perf, mods, saves: savesPage, pc, about }
 const runs = () => ['fetching', 'starting', 'preparing', 'loading', 'playing'].includes(all.game.phase)
 
 let quiet
@@ -54,6 +54,23 @@ function sure(title, why, yes, no = t('no')) {
   box.returnValue = ''
   box.showModal()
   return new Promise(done => box.addEventListener('close', () => done(box.returnValue === 'yes'), { once: true }))
+}
+
+/** Asks for a line of text; nothing if the player leaves. */
+function typed(title, why, yes, most) {
+  const box = $('#asks')
+  box.innerHTML = `<form method="dialog"><h2>${safe(title)}</h2><p>${safe(why)}</p><input maxlength="${most}" spellcheck="false" aria-label="${safe(title)}" autofocus><div><button type="button" class="plain" data-do="leave">${t('no')}</button><button value="yes" class="main">${safe(yes)}</button></div></form>`
+  box.returnValue = ''
+  box.showModal()
+  return new Promise(done => box.addEventListener('close', () => done(box.returnValue === 'yes' ? $('input', box).value.trim() : ''), { once: true }))
+}
+function copy(text) {
+  const box = document.body.appendChild(document.createElement('textarea'))
+  box.value = text
+  box.select()
+  document.execCommand('copy')
+  box.remove()
+  say(t('clipped'))
 }
 
 function menu() {
@@ -85,7 +102,7 @@ function go(place) {
 
 // ---- The pages.
 const value = option => {
-  const now = option.own ? all.config[option.own] : all.settings[option.key]
+  const now = option.own ? all.config[option.own] : all.settings[option.key] || option.values.find(([id]) => id === 'default')?.[0]
   // (A card without DLSS draws with FSR then.)
   return option.key === 'upscaler' && !all.system.nvidia && (!now || now === 'dlss' || now === 'default') ? 'fsr' : now
 }
@@ -147,12 +164,26 @@ function home() {
   storm(.3 + .7 * part, true)
 }
 
+const is = values => Object.entries(values).every(([k, v]) => value(find(k)) === v)
+const mine = () => suited(all.system)
+/** Every option's value of now that is the player's, for a profile. */
+const current = () => Object.fromEntries(groups.flatMap(offered).map(o => [o.key, value(o)]).filter(([, v]) => v !== undefined && v !== ''))
+/** Of some values those this PC can choose. */
+const possible = values => Object.fromEntries(Object.entries(values ?? {}).filter(([k, v]) => offeredOf(k)?.values.some(([id]) => id === v)))
+function profiles() {
+  const chosen = Object.entries(all.config.profiles).find(([, values]) => is(possible(values)))?.[0]
+  return `<div class="quick"><span>${t('profiles')}</span>${Object.keys(all.config.profiles).map((name, i) => `<button data-id="p${i}" data-profile="${safe(name)}" aria-pressed="${name === chosen}">${safe(name)}</button>`).join('')}
+    <button class="thin" data-id="saveProfile" data-do="saveProfile">${t('saveProfile')}</button><button class="thin" data-id="addCode" data-do="addCode">${t('addCode')}</button>${chosen ? `<button class="thin" data-id="share" data-share="${safe(chosen)}">${t('share')}</button><button class="thin" data-id="remove" data-remove="${safe(chosen)}">${t('remove')}</button>` : ''}</div>`
+}
+const keepProfiles = async profiles => { all = await ask('configure', { profiles }); show() }
+
 function settings() {
   const shown = groups.find(g => g.id === group)
   return `<h1>${t('settings')}</h1>${runs() ? `<p class="note">${t('later')}</p>` : ''}
-    <div class="quick"><span>${t('quick')}</span>${quick.map(([name, values], i) => `<button data-id="q${i}" data-quick="${i}" aria-pressed="${Object.entries(ready(values)).every(([k, v]) => value(find(k)) === v)}">${t(name)}</button>`).join('')}</div>
+    <div class="quick"><span>${t('quick')}</span><button data-id="suit" data-do="suit" aria-pressed="${is(mine())}">${t('suit')}</button>${quick.map(([name, values], i) => `<button data-id="q${i}" data-quick="${i}" aria-pressed="${is(ready(values))}">${t(name)}</button>`).join('')}</div>
+    ${profiles()}
     <div class="tabs" role="tablist">${groups.map(g => `<button role="tab" data-id="g${g.id}" data-group="${g.id}" aria-selected="${g.id === group}">${pick(g.name)}</button>`).join('')}</div>
-    ${offered(shown).map(row).join('')}`
+    ${offered(shown).map(row).join('')}${group === 'view' ? `<div class="option"><div><h3>${t('photos')}</h3><p>${t('photosWhy')}</p></div><button class="plain" data-open="photos">${t('openFolder')}</button></div>` : group === 'rays' ? `<p class="note under">${t('raysWhy')}</p>` : ''}`
 }
 function row(option) {
   const now = value(option), at = option.values.findIndex(([id]) => id === now)
@@ -174,6 +205,22 @@ async function set(values) {
   if (Object.keys(own).length) all = await ask('configure', own)
   show()
   return before
+}
+
+const number = n => n.toLocaleString(language(), { maximumFractionDigits: 1 })
+const drawn = r => ['upscaler', 'upscaler_mode'].filter(k => r.settings[k] && !(k === 'upscaler_mode' && r.settings.upscaler === 'off')).map(k => named(k, r.settings[k])).join(', ')
+function perf() {
+  const [last, ...rest] = all.reports
+  if (!last) return `<h1>${t('perf')}</h1><p>${t('perfWhy')}</p><p class="note">${t('noReports')}</p>`
+  const than = rest[0] && Math.round(100 * (last.fps / rest[0].fps - 1))
+  const facts = [['perfFps', last.fps], ['perfShown', last.shown], ['perfLow', last.low]]
+  const row = (r, i) => `<div class="option"><div><h3>${number(r.fps)} ${t('fps')}<em>, ${t('slowest', number(r.low))}</em></h3><p>${date(r.when)}. ${safe(drawn(r))}</p></div>${is(possible(r.settings)) ? '' : `<button class="plain" data-id="r${i}" data-report="${i}">${t('useThese')}</button>`}</div>`
+  return `<h1>${t('perf')}</h1><p>${t('perfWhy')}</p>
+    <div class="figures">${facts.map(([name, n]) => `<div><b>${number(n)}</b><span>${t(name)}</span></div>`).join('')}</div>
+    <p>${than === undefined ? '' : t(than > 1 ? 'perfMore' : than < -1 ? 'perfLess' : 'perfSame', Math.abs(than)) + '. '}${t('perfMemory')}: ${number(last.used / 1024)} / ${number(last.room / 1024)} GB. ${t('perfTime')}: ${Math.floor(last.seconds / 60)} ${t('minutes')}.</p>
+    ${last.room && last.used > last.room * 1.03 ? `<p class="note">${t('perfFull')}</p>` : ''}
+    <div class="row"><button class="main" data-id="copyReport" data-do="copyReport">${t('copyReport')}</button><button class="plain" data-id="forget" data-do="forget">${t('forget')}</button></div>
+    ${rest.length ? `<h2>${t('perfBefore')}</h2>${rest.map((r, i) => row(r, i + 1)).join('')}` : ''}`
 }
 
 function mods() {
@@ -212,6 +259,8 @@ function pc() {
 function about() {
   return `<h1>Tornado ${all.version}</h1>
     <div class="option"><div><h3>${t('updates')}</h3><p>${all.newer ? t('newer', all.newer.version) + '.' : t('updatesWhy')}</p></div>${all.newer ? `<button class="main" data-id="update" data-do="update" ${runs() ? 'disabled' : ''}>${t('install')}</button>` : `<button class="plain" data-id="look" data-do="look">${t('look')}</button>`}</div><div class="said"><p>${t('aboutWhat')}</p><p>${t('free')}</p><div class="row"><button class="plain" data-open="licenses">${t('licenses')}</button></div></div>
+    <div class="option"><div><h3>${t('older')}</h3><p>${older && !older.length ? t('noOlder') : t('olderWhy')}</p></div><div class="row">${older ? older.map(r => `<button class="plain" data-id="v${r.version}" data-version="${r.version}" ${runs() ? 'disabled' : ''}>${r.version}</button>`).join('') : `<button class="plain" data-id="older" data-do="older">${t('olderLook')}</button>`}</div></div>
+    <div class="option"><div><h3>${t('zoom')}</h3><p>${t('zoomWhy')}</p></div><div class="few" role="radiogroup" aria-label="${t('zoom')}">${[75, 90, 100, 125, 150].map(n => `<button role="radio" data-id="z${n}" data-zoom="${n}" aria-checked="${n === all.config.zoom}">${n}%</button>`).join('')}</div></div>
     <div class="option"><div><h3>${t('language')}</h3></div><div class="few" role="radiogroup">${[['tr', 'Türkçe'], ['en', 'English']].map(([id, name]) => `<button role="radio" data-id="l${id}" data-language="${id}" aria-checked="${id === language()}">${name}</button>`).join('')}</div></div>`
 }
 
@@ -227,7 +276,42 @@ async function begin(what, how = {}) {
   all.game = state
   go('play')
 }
+const PREFIX = 'TORNADO1:'
+const coded = values => PREFIX + btoa(JSON.stringify(values))
+const decoded = text => {
+  try {
+    return text.startsWith(PREFIX) ? possible(JSON.parse(atob(text.slice(PREFIX.length)))) : {}
+  } catch {
+    return {}
+  }
+}
+const take = async (values, name) => {
+  undo = await set(values)
+  say(t('quickSet', name), 'undo')
+}
 const deeds = {
+  leave: () => $('#asks').close(),
+  suit: () => take(mine(), t('suit')),
+  async saveProfile(values = current()) {
+    const name = await typed(t('profileName'), t('profileWhy'), t('save'), 24)
+    if (!name) return
+    await keepProfiles({ ...all.config.profiles, [name]: values })
+    say(t('saved', name))
+  },
+  async addCode() {
+    const text = await typed(t('addCode'), t('codeWhy'), t('save'), 6000)
+    if (!text) return
+    const values = decoded(text)
+    return Object.keys(values).length ? deeds.saveProfile(values) : say(t('badCode'))
+  },
+  copyReport() {
+    const r = all.reports[0], s = all.system
+    copy([`Tornado ${r.version}`, `${s.card}, ${s.processor}, ${gb(s.memory)} RAM`, `${t('perfFps')}: ${number(r.fps)}`, `${t('perfShown')}: ${number(r.shown)}`, `${t('perfLow')}: ${number(r.low)}`, `${named('resolution', r.settings.resolution)}, ${drawn(r)}`].join('\n'))
+  },
+  async forget() {
+    if (await sure(t('forgetAsk'), t('forgetWhy'), t('remove'))) { all = await ask('forget'); show() }
+  },
+  older: () => ask('older').then(list => { older = list; show() }),
   play: () => begin('play'),
   bare: () => begin('play', { bare: true }),
   prepare: () => begin('prepare'),
@@ -253,10 +337,18 @@ const deeds = {
 document.addEventListener('click', event => {
   const at = event.target.closest('button')
   if (!at) return
-  const { place, group: tab, do: deed, key, to, quick: q, open, back, language: speaks, mod, on } = at.dataset
+  const { place, group: tab, do: deed, key, to, quick: q, profile, share, remove, report, zoom, version, open, back, language: speaks, mod, on } = at.dataset
+  // (The buttons of a question are its own.)
+  if (at.type === 'submit' && at.closest('dialog')) return
   const done = place ? go(place) : tab ? (group = tab, show())
     : deed ? deeds[deed]() : key ? set({ [key]: offeredOf(key).values[to][0] })
     : q ? set(ready(quick[q][1])).then(before => { undo = before; say(t('quickSet', t(quick[q][0])), 'undo') })
+    : profile ? take(possible(all.config.profiles[profile]), profile)
+    : share ? copy(coded(all.config.profiles[share]))
+    : remove ? sure(t('removeAsk', remove), t('removeWhy'), t('remove')).then(yes => yes && keepProfiles(Object.fromEntries(Object.entries(all.config.profiles).filter(([name]) => name !== remove))))
+    : report ? take(possible(all.reports[report].settings), date(all.reports[report].when))
+    : zoom ? ask('configure', { zoom: Number(zoom) }).then(new_ => { all = new_; show() })
+    : version ? sure(t('olderAsk', version), t('olderWhy'), t('olderYes')).then(yes => { if (yes) { say(t('updating', 0)); return ask('update', { version }) } })
     : mod ? ask('configure', { mods: all.mods.filter(m => m.file === mod ? on === 'true' : m.on).map(m => m.file) }).then(new_ => { all = new_; show() })
     : open ? ask('open', { which: open })
     : back ? sure(t('goBackAsk'), t('goBackWhy', date(saves.copies[back].when)), t('goBack')).then(async yes => {

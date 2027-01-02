@@ -4,6 +4,7 @@ mod config;
 mod game;
 mod makers;
 mod mods;
+mod reports;
 mod saves;
 mod settings;
 mod system;
@@ -37,8 +38,15 @@ const NAME: &str = "Tornado";
 /// What is run in the page.
 enum Script {
     Run(String),
+    /// How large the page is.
+    Zoom(f64),
     /// The newer version runs already.
     Leave,
+}
+
+/// As large as the player wants the page.
+fn size(config: &Config) -> f64 {
+    f64::from(config.zoom.clamp(75, 150)) / 100.0
 }
 
 struct Tornado {
@@ -69,6 +77,7 @@ impl Tornado {
             "system": system::look(&config.cache),
             "game": self.game.state(),
             "mods": mods::list(&config),
+            "reports": reports::list(),
             "newer": *self.newer.lock().unwrap(),
         })
     }
@@ -85,6 +94,9 @@ impl Tornado {
                 }
                 let new: Config = serde_json::from_value(now)?;
                 new.save()?;
+                if new.zoom != config.zoom {
+                    _ = self.page.send_event(Script::Zoom(size(&new)));
+                }
                 *config = new;
             }
             "set" => {
@@ -125,17 +137,25 @@ impl Tornado {
                     saves::keep(&config.data, "play")?;
                 }
                 let this = self.clone();
+                let mut played = settings::read(&self.settings_file());
+                played.extend([("resolution".to_owned(), config.resolution.clone()), ("console".to_owned(), config.console.clone())]);
                 // (`bare`: once without mods, whatever is on.)
                 let chosen = if what == "play" && with["bare"] != true { mods::chosen(&config) } else { Vec::new() };
                 let helper = unlocks.then(makers::unlocker);
                 self.game.start(&config, what == "prepare", nvidia, helper.as_deref(), &chosen, move |state, ended| {
-                    if let Some(seconds) = ended {
+                    let over = ended.is_some();
+                    if let Some((seconds, report)) = ended {
                         let mut config = this.config.lock().unwrap();
                         config.played += seconds;
                         _ = config.save();
+                        drop(config);
+                        if let Some(mut report) = report {
+                            report.settings = played.clone();
+                            _ = reports::keep(report);
+                        }
                     }
                     this.tell("game", &json!(state));
-                    if ended.is_some() {
+                    if over {
                         this.tell("all", &this.all());
                     }
                 })?;
@@ -152,12 +172,19 @@ impl Tornado {
                 if self.game.runs() {
                     bail!("runs");
                 }
-                let Some(new) = self.newer.lock().unwrap().clone() else { bail!("?") };
+                // (`version`: one of the older ones, which the player chose.)
+                let new = match with["version"].as_str() {
+                    Some(version) => update::older()?.into_iter().find(|r| r.version == version),
+                    None => self.newer.lock().unwrap().clone(),
+                };
+                let Some(new) = new else { bail!("?") };
                 update::install(&new, |there| self.tell("update", &json!({ "done": there, "total": new.size })))?;
                 std::process::Command::new(config::home().join(update::PROGRAM)).arg("--updated").spawn()?;
                 _ = self.page.send_event(Script::Leave);
                 return Ok(Value::Null);
             }
+            "older" => return Ok(json!(update::older()?)),
+            "forget" => reports::forget()?,
             "saves" | "keep" | "back" => {
                 let data = self.config.lock().unwrap().data.clone();
                 if what == "keep" {
@@ -179,6 +206,10 @@ impl Tornado {
                     "runtime" => "https://aka.ms/vs/17/release/vc_redist.x64.exe".into(),
                     "saves" => saves::folder(&config.data),
                     "logs" => game::logs(),
+                    "photos" => {
+                        std::fs::create_dir_all(game::photos())?;
+                        game::photos()
+                    }
                     "mods" => {
                         std::fs::create_dir_all(mods::folder())?;
                         mods::folder()
@@ -279,11 +310,13 @@ fn run() -> Result<()> {
         .with_navigation_handler(|to| to.starts_with("tornado:") || to.starts_with("http://tornado.") || to.starts_with("https://tornado."))
         .with_url("tornado://app/")
         .build(&window)?;
+    _ = page.zoom(size(&tornado.config.lock().unwrap()));
     events.run(move |event, _, flow| {
         *flow = ControlFlow::Wait;
         let _ = &context;
         match event {
             Event::UserEvent(Script::Run(script)) => _ = page.evaluate_script(&script),
+            Event::UserEvent(Script::Zoom(size)) => _ = page.zoom(size),
             Event::UserEvent(Script::Leave) => *flow = ControlFlow::Exit,
             Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => *flow = ControlFlow::Exit,
             _ => {}

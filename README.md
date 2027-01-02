@@ -20,12 +20,24 @@ Oyunu Windows'ta doğrudan çalıştırır. Arada çeviri katmanı yoktur: motor
 | **Preparing** | **Saves** |
 | ![Preparing](docs/en/preparing.png) | ![Saves](docs/en/saves.png) |
 
+**Taken with the photo mode (F11):**
+
+![A picture taken with photo mode](docs/fotograf.jpg)
+
 - **Upscaling:** DLSS, FSR and XeSS, also switched in the game with F10.
 - **Frame generation:** 2x, 3x, 4x, 6x. RTX 20 and 30 use MFG-Unlocker.
-- **Settings:** three ready-made choices, and every setting explained.
+- **Photo mode (F11):** time stands still, the camera flies, and the picture is kept without the game's interface.
+- **For this PC:** one button sets everything by your card and RAM.
+- **Smart balance:** when FPS falls below your target, cars, people and view distance become less step by step, and come back when there is room.
+- **Memory:** while RAM is short, what the game has not used for some minutes leaves it. On a PC with 16 GB the game went from 8.3 to 4.0 GB in under five minutes, with no loss of FPS. If the card's memory overflows, textures get coarser by themselves.
+- **Performance page:** every game is measured by itself: FPS, slowest 1%, card memory, compared with the one before.
+- **Profiles:** keep your settings by name, and share them as a code.
+- **Ray tracing:** reflections, shadows and bounced light from Medium to Ultra. (No path tracing or Ray Reconstruction.)
+- **DualSense:** trigger resistance, haptics and the touchpad.
+- **Settings:** ready-made choices, and every setting explained.
 - **Mods:** switch what is in the `mods` folder on and off one by one.
 - **Saves:** copied before every game; go back to one with a click.
-- **Updates:** new versions install from inside the app.
+- **Updates:** new versions install from inside the app, and you can go back to an older one.
 - **Languages:** English and Turkish.
 
 **Needs:** Windows 11 24H2, NVIDIA RTX 30 or newer (AMD RX 7000 and newer is experimental), 16 GB of RAM, 30 GB of free disk, Visual C++ 2015-2022 (x64) and your own copy of the game (1.0.2.1). Tried on an RTX 3060 Laptop only; not tried on an AMD card or an HDR screen.
@@ -60,13 +72,25 @@ Download Tornado only from [this page](../../releases/latest).
 | **Hazırlanıyor** | **Kayıtlar** |
 | ![Hazırlanıyor](docs/hazirlaniyor.png) | ![Kayıtlar](docs/kayitlar.png) |
 
+**Fotoğraf moduyla (F11) çekildi:**
+
+![Fotoğraf moduyla çekilmiş bir görüntü](docs/fotograf.jpg)
+
 - **Hazırsa iner:** ana ekrandaki hortum, shader hazırlığı ilerledikçe yere iner.
-- **Ayarlar:** üç hazır seçim ve her biri Türkçe açıklanan ayarlar.
+- **Fotoğraf modu (F11):** zaman durur, kamera uçar, fotoğraf oyunun göstergeleri olmadan kaydedilir.
+- **Bilgisayarıma göre:** tek tuşla her şeyi kartına ve RAM'ine göre ayarlar.
+- **Akıllı denge:** FPS hedefinin altına düşünce araçları, yayaları ve görüş mesafesini adım adım azaltır, rahatlayınca geri getirir.
+- **Bellek:** RAM azken, oyunun birkaç dakikadır kullanmadığı veriler RAM'den çıkar. 16 GB'lık bir bilgisayarda oyun beş dakikadan kısa sürede 8,3 GB'tan 4,0 GB'a indi, FPS düşmedi. Kart belleği taşarsa dokular kendiliğinden düşer.
+- **Performans sayfası:** her oyun kendiliğinden ölçülür: FPS, en yavaş %1, kart belleği; bir önceki oyunla karşılaştırılır.
+- **Profiller:** ayarlarını adıyla sakla, kod olarak paylaş.
+- **Işın izleme:** yansımalar, gölgeler ve yansıyan ışık Orta'dan Ultra'ya. (Path Tracing ve Ray Reconstruction yok.)
+- **DualSense:** tetik direnci, ayrıntılı titreşim ve dokunmatik yüzey.
+- **Ayarlar:** hazır seçimler ve her biri Türkçe açıklanan ayarlar.
 - **Büyütme:** DLSS, FSR ve XeSS. Oyun içinde F10 ile de değişir.
 - **Kare üretme:** 2x, 3x, 4x, 6x. RTX 20 ve 30'da MFG-Unlocker ile çalışır.
 - **Modlar:** `mods` klasöründekileri ayrı ayrı aç, kapat.
 - **Kayıtlar:** her oyundan önce yedek alınır, tek tuşla geri dönülür.
-- **Güncelleme:** yeni sürümü uygulamanın içinden kurar.
+- **Güncelleme:** yeni sürümü uygulamanın içinden kurar, istersen eskisine döner.
 - **Diller:** Türkçe ve İngilizce.
 
 **Gerekenler:** Windows 11 24H2, NVIDIA RTX 30 ya da yenisi (AMD RX 7000 ve yenisi deneysel), 16 GB RAM, 30 GB boş disk, Visual C++ 2015-2022 (x64) ve oyunun sana ait kopyası (1.0.2.1). Yalnızca RTX 3060 Laptop ile denendi. AMD kartta ve HDR ekranda denenmedi.

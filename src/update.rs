@@ -16,6 +16,9 @@ use sha2::{Digest, Sha256};
 use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
 
 const LATEST: &str = "https://api.github.com/repos/yusi1995/tornado/releases/latest";
+const ALL: &str = "https://api.github.com/repos/yusi1995/tornado/releases?per_page=30";
+/// The first that can be gone back to: those before were another program.
+const FIRST: [u32; 3] = [1, 0, 0];
 /// Where files of a release come from, and nowhere else.
 const FILES: &str = "https://github.com/yusi1995/tornado/releases/download/";
 const PACKAGE: &str = "Tornado-win64.zip";
@@ -59,8 +62,21 @@ fn numbers(version: &str) -> Option<[u32; 3]> {
 
 /// The release GitHub describes, if it is newer than `than`.
 fn newer(said: &Value, than: &str) -> Option<Release> {
+    let than = numbers(than)?;
+    release(said, |version| version > than)
+}
+
+/// Those GitHub describes that are older than `than`, the newest first.
+fn before(said: &Value, than: &str) -> Vec<Release> {
+    let Some(than) = numbers(than) else { return Vec::new() };
+    let mut all: Vec<_> = said.as_array().into_iter().flatten().filter(|r| r["draft"] != true).filter_map(|r| release(r, |v| v < than && v >= FIRST)).collect();
+    all.sort_by_key(|r| std::cmp::Reverse(numbers(&r.version)));
+    all
+}
+
+fn release(said: &Value, wanted: impl Fn([u32; 3]) -> bool) -> Option<Release> {
     let version = said["tag_name"].as_str()?.trim_start_matches('v').to_owned();
-    if numbers(&version)? <= numbers(than)? {
+    if !wanted(numbers(&version)?) {
         return None;
     }
     let file = |name: &str| said["assets"].as_array()?.iter().find(|a| a["name"] == name && a["browser_download_url"].as_str().is_some_and(|u| u.starts_with(FILES)));
@@ -99,6 +115,11 @@ fn text(address: &str) -> Result<String> {
 /// Asks GitHub for a newer version.
 pub fn look() -> Result<Option<Release>> {
     Ok(newer(&serde_json::from_str(&text(LATEST)?)?, env!("CARGO_PKG_VERSION")))
+}
+
+/// Asks GitHub for the versions before this one.
+pub fn older() -> Result<Vec<Release>> {
+    Ok(before(&serde_json::from_str(&text(ALL)?)?, env!("CARGO_PKG_VERSION")))
 }
 
 pub fn digest(file: &Path) -> Result<String> {
@@ -213,6 +234,13 @@ mod tests {
         }
         // (Tornado 2's package has another name.)
         assert_eq!(newer(&json!({"tag_name": "v4.0.0", "assets": []}), "3.0.0"), None);
+    }
+
+    #[test]
+    fn older_ones_of_this_program_can_be_gone_back_to() {
+        let all = json!([said("v1.2.0", FILES), said("v1.0.0", FILES), said("v1.1.0", FILES), said("v0.9.0", FILES), said("v1.0.5", "https://example.com/")]);
+        let found: Vec<_> = before(&all, "1.2.0").into_iter().map(|r| r.version).collect();
+        assert_eq!(found, ["1.1.0", "1.0.0"]);
     }
 
     #[test]

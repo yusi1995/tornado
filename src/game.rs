@@ -18,6 +18,7 @@ use windows_sys::Win32::System::JobObjects::{AssignProcessToJobObject, CreateJob
 use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
 
 use crate::config::{Config, home};
+use crate::reports::{Measure, Report};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -102,6 +103,10 @@ pub fn engine() -> PathBuf {
     home().join("engine").join("tornado-engine.exe")
 }
 
+pub fn photos() -> PathBuf {
+    home().join("photos")
+}
+
 pub fn logs() -> PathBuf {
     home().join("logs")
 }
@@ -113,7 +118,7 @@ fn megabytes(line: &str) -> Option<(u32, u32)> {
 }
 
 /// Without the colours of a terminal.
-fn plain(text: &str) -> String {
+pub(crate) fn plain(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut chars = text.chars();
     while let Some(c) = chars.next() {
@@ -148,8 +153,17 @@ fn command(config: &Config, exe: &Path, prepare: bool, nvidia: bool, helper: Opt
         .env("LARP_RAM_SAVER", flag(config.ram_saver))
         .env("LARP_RAIN_FIX", flag(config.rain_fix))
         .env("LARP_DSTORAGE_CACHE_GB", "100")
+        .env("TORNADO_LANGUAGE", &config.language)
+        .env("TORNADO_PHOTO", flag(config.photo_mode))
+        .env("TORNADO_PHOTOS", photos())
+        .env("LARP_DS_TRIGGER_STRENGTH", &config.pad_triggers)
+        .env("LARP_DS_TOUCHPAD", &config.pad_touch)
         // (The one RTX 20 and 30 compute fastest. F10 has the others.)
         .env("LARP_DLSS_PRESET", "K");
+    // (Without the variable it is on as soon as such a pad is there.)
+    if !config.pad_haptics {
+        c.env("LARP_DS_HAPTICS", "0");
+    }
     if let Some(helper) = helper {
         c.env("TORNADO_FG_HELPER", helper);
     }
@@ -183,8 +197,8 @@ impl Game {
         matches!(self.state().phase, Phase::Fetching | Phase::Starting | Phase::Preparing | Phase::Loading | Phase::Playing)
     }
 
-    /// Starts it. `tell` hears of every change, and at the end how many seconds were played.
-    pub fn start(self: &Arc<Self>, config: &Config, prepare: bool, nvidia: bool, helper: Option<&Path>, mods: &[PathBuf], tell: impl Fn(&State, Option<u64>) + Send + 'static) -> Result<()> {
+    /// Starts it. `tell` hears of every change, and at the end how many seconds were played and how it ran.
+    pub fn start(self: &Arc<Self>, config: &Config, prepare: bool, nvidia: bool, helper: Option<&Path>, mods: &[PathBuf], tell: impl Fn(&State, Option<(u64, Option<Report>)>) + Send + 'static) -> Result<()> {
         if self.runs() {
             bail!("it runs already");
         }
@@ -214,10 +228,10 @@ impl Game {
         Ok(())
     }
 
-    fn follow(&self, mut child: Child, path: &Path, tell: impl Fn(&State, Option<u64>)) {
+    fn follow(&self, mut child: Child, path: &Path, tell: impl Fn(&State, Option<(u64, Option<Report>)>)) {
         let began = Instant::now();
         let mut played: Option<Instant> = None;
-        let (mut at, mut rest) = (0, Vec::new());
+        let (mut at, mut rest, mut measure) = (0, Vec::new(), Measure::default());
         loop {
             let ended = child.try_wait().ok().flatten();
             let mut more = Vec::new();
@@ -231,7 +245,10 @@ impl Game {
             let text = plain(&String::from_utf8_lossy(&rest.drain(..whole).collect::<Vec<_>>()));
             let now = {
                 let mut state = self.state.lock().unwrap();
-                text.lines().for_each(|line| state.hears(line));
+                text.lines().for_each(|line| {
+                    state.hears(line);
+                    measure.hears(line);
+                });
                 if state.phase == Phase::Loading {
                     played.get_or_insert_with(Instant::now);
                 }
@@ -244,7 +261,7 @@ impl Game {
             };
             if ended.is_some() {
                 *self.job.lock().unwrap() = None;
-                tell(&now, Some(played.map_or(0, |p| p.elapsed().as_secs())));
+                tell(&now, Some((played.map_or(0, |p| p.elapsed().as_secs()), measure.report())));
                 return;
             }
             tell(&now, None);
