@@ -5,6 +5,14 @@ Runs the game directly on Windows. There is no translation layer: the engine dra
 
 ![Tornado](docs/oyna.png)
 
+| Ayarlar | Kare üretme |
+|---|---|
+| ![Ayarlar](docs/ayarlar.png) | ![Kare üretme](docs/kare-uretme.png) |
+| **Oyun içi menü (F10) ve FPS (F9)** | **Modlar** |
+| ![Oyun içi menü](docs/oyun-ici.png) | ![Modlar](docs/modlar.png) |
+| **Hazırlanıyor** | **Kayıtlar** |
+| ![Hazırlanıyor](docs/hazirlaniyor.png) | ![Kayıtlar](docs/kayitlar.png) |
+
 ## Türkçe
 
 - **Hazırsa iner:** ana ekrandaki hortum, shader hazırlığı ilerledikçe yere iner.
